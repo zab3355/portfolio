@@ -10,7 +10,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { ThemeProviderWrapper } from './context/ThemeContext';
 import { mindexConstants, sandboxUnionConstants, theShoreConstants, weatherWatcherConstants, wegmansConstants, OsmoseConstants, SiConstants } from './shared/constants/constants';
-import { miseData, nbcUniversalData } from './data/projectData';
+import { frenchPressData, miseData, nbcUniversalData } from './data/projectData';
 import CustomCursor from './shared/components/CustomCursor';
 import AppLoader from './shared/components/AppLoader';
 import { AppLoadProvider } from './context/AppLoadContext';
@@ -56,6 +56,7 @@ const App = () => {
                 <Route path="/theShore" element={<WorkTemplate {...theShoreConstants} />} />
                 <Route path="/weatherWatcher" element={<WorkTemplate {...weatherWatcherConstants} />} />
                 <Route path="/mise" element={<ProjectTemplate {...miseData} />} />
+                <Route path="/frenchPress" element={<ProjectTemplate {...frenchPressData} />} />
               </Route>
             </Routes>
           </Suspense>
