@@ -26,6 +26,7 @@ import osmoseImage from '../../assets/images/osmose.jpg';
 import siImage from '../../assets/images/si.jpg';
 import constructionImage from '../../assets/images/construction.png';
 import miseBannerSvg from '../../assets/images/mise-banner.svg';
+import frenchPressBannerSvg from '../../assets/images/frenchpress-banner.svg';
 import osmose1 from '../../assets/images/projects/osmose1.png';
 import osmose2 from '../../assets/images/projects/osmose2.webp';
 import osmose3 from '../../assets/images/projects/osmose3.png';
@@ -81,6 +82,7 @@ export const projectBoxes = [
   { id: 4, type: 'Work', content: 'Wegmans', imageUrl: wegmansImage, link: '/wegmans' },
   { id: 5, type: 'Work', content: 'Osmose', imageUrl: osmoseImage, link: '/osmose' },
   { id: 6, type: 'Work', content: 'Supplemental Instruction', imageUrl: siImage, link: '/si' },
+  { id: 8, type: 'Personal', content: 'French Press Calculator', imageUrl: frenchPressBannerSvg, link: '/frenchPress' },
   { id: 7, type: 'Personal', content: 'Mise', imageUrl: miseBannerSvg, link: '/mise' },
   { id: 9, type: 'Personal', content: 'The Shore', imageUrl: theShoreImage, link: '/theShore' },
   { id: 10, type: 'Personal', content: 'Weather Watcher', imageUrl: weatherWatcherImage, link: '/weatherWatcher' },
