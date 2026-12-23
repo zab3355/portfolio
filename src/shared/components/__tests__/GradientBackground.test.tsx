@@ -2,14 +2,14 @@ import React from 'react';
 import { render } from '../../test-utils';
 import GradientBackground from '../GradientBackground';
 
-jest.mock('framer-motion', () => {
-  const ReactMock = require('react');
+vi.mock('framer-motion', async () => {
+  const ReactMock = await import('react');
   const MockDiv = ReactMock.forwardRef(({ children, animate, transition, ...props }: any, ref: any) =>
     ReactMock.createElement('div', { ...props, ref, 'data-testid': props['data-testid'] }, children)
   );
   return {
     motion: { div: MockDiv },
-    useMotionValue: (init: number) => ({ set: jest.fn(), get: () => init }),
+    useMotionValue: (init: number) => ({ set: vi.fn(), get: () => init }),
     useSpring: (v: any) => v,
     useTransform: (_v: any, fn: (v: number) => number) => {
       try { return fn(0); } catch { return 0; }
@@ -31,8 +31,8 @@ describe('GradientBackground', () => {
   });
 
   it('registers and removes mousemove listener on mount/unmount', () => {
-    const addSpy = jest.spyOn(window, 'addEventListener');
-    const removeSpy = jest.spyOn(window, 'removeEventListener');
+    const addSpy = vi.spyOn(window, 'addEventListener');
+    const removeSpy = vi.spyOn(window, 'removeEventListener');
 
     const { unmount } = render(<GradientBackground />);
     expect(addSpy).toHaveBeenCalledWith('mousemove', expect.any(Function));

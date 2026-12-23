@@ -1,9 +1,9 @@
 # Dockerfile.ui
 
 # ============================
-# Stage 1: Build React (CRA)
+# Stage 1: Build React (Vite)
 # ============================
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
@@ -12,11 +12,10 @@ ARG REACT_APP_API_URL
 ENV REACT_APP_API_URL=$REACT_APP_API_URL
 ARG REACT_APP_TURNSTILE_SITE_KEY
 ENV REACT_APP_TURNSTILE_SITE_KEY=$REACT_APP_TURNSTILE_SITE_KEY
-ENV DISABLE_ESLINT_PLUGIN=true
 
 # Install frontend deps
 COPY package.json package-lock.json ./
-RUN npm ci --legacy-peer-deps
+RUN npm ci --no-audit --no-fund
 
 # Copy source
 COPY . .

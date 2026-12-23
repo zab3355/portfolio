@@ -18,7 +18,7 @@ import { contactForm, contactText } from '../constants/constants';
 import { useState } from 'react';
 import { ContactFormData } from '../types/types';
 
-const TURNSTILE_SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY || '';
+const TURNSTILE_SITE_KEY = import.meta.env.REACT_APP_TURNSTILE_SITE_KEY || '';
 
 const StyledContainer = styled(Box)(({ theme }) => ({
   padding: theme.spacing(4),

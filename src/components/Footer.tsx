@@ -1,5 +1,5 @@
 import { Box, IconButton, styled } from '@mui/material';
-import { ReactComponent as Logo } from '../assets/icons/logo.svg';
+import Logo from '../assets/icons/logo.svg?react';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 
