@@ -1,18 +1,14 @@
-// jest-dom adds custom jest matchers for asserting on DOM nodes.
-// allows you to do things like:
-// expect(element).toHaveTextContent(/react/i)
-// learn more: https://github.com/testing-library/jest-dom
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 
-// react-router v7 requires TextEncoder/TextDecoder which isn't in older jsdom
-const { TextEncoder, TextDecoder } = require('util');
-global.TextEncoder = TextEncoder;
-global.TextDecoder = TextDecoder;
-
-// IntersectionObserver is not available in jsdom — mock it so framer-motion
-// whileInView animations don't crash in tests
-global.IntersectionObserver = class IntersectionObserver {
+// jsdom has no IntersectionObserver; framer-motion's whileInView needs one.
+globalThis.IntersectionObserver = class IntersectionObserver {
+  readonly root = null;
+  readonly rootMargin = '';
+  readonly thresholds: ReadonlyArray<number> = [];
   observe() {}
   unobserve() {}
   disconnect() {}
-} as any;
+  takeRecords(): IntersectionObserverEntry[] {
+    return [];
+  }
+};

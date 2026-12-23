@@ -2,11 +2,11 @@ import React from 'react';
 import { render, screen } from '../../test-utils';
 import PageHeroBanner from '../PageHeroBanner';
 
-const mockBinaryRain = jest.fn(() => <div data-testid="binary-rain" />);
+const mockBinaryRain = vi.fn((_props: unknown) => <div data-testid="binary-rain" />);
 
 // Mock framer-motion to avoid animation issues in tests
-jest.mock('framer-motion', () => {
-  const ReactMock = require('react');
+vi.mock('framer-motion', async () => {
+  const ReactMock = await import('react');
   const MockSpan = ReactMock.forwardRef(({ children, variants, animate, initial, ...props }: any, ref: any) =>
     ReactMock.createElement('span', { ...props, ref }, children)
   );
@@ -15,7 +15,7 @@ jest.mock('framer-motion', () => {
   );
   return {
     motion: { span: MockSpan, h1: MockH1 },
-    useMotionValue: (init: number) => ({ set: jest.fn(), get: () => init }),
+    useMotionValue: (init: number) => ({ set: vi.fn(), get: () => init }),
     useSpring: (v: any) => v,
     useTransform: (_v: any, fn: (v: number) => number) => {
       try { return fn(0); } catch { return 0; }
@@ -24,14 +24,14 @@ jest.mock('framer-motion', () => {
 });
 
 // Mock BinaryRain to avoid canvas issues
-jest.mock('../BinaryRain', () => (props: any) => mockBinaryRain(props));
+vi.mock('../BinaryRain', () => ({ default: (props: any) => mockBinaryRain(props) }));
 
 // Provide ResizeObserver for jsdom
 beforeAll(() => {
-  (global as any).ResizeObserver = jest.fn().mockImplementation(() => ({
-    observe: jest.fn(),
-    disconnect: jest.fn(),
-  }));
+  (globalThis as any).ResizeObserver = class {
+    observe = vi.fn();
+    disconnect = vi.fn();
+  };
 });
 
 describe('PageHeroBanner', () => {

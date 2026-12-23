@@ -11,7 +11,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { Brightness4Outlined, Brightness7Outlined } from '@mui/icons-material';
 import AnimatedHamburger from './AnimatedHamburger';
 import MobileNavOverlay from './MobileNavOverlay';
-import { ReactComponent as Logo } from '../assets/icons/logo.svg';
+import Logo from '../assets/icons/logo.svg?react';
 import { Link } from 'react-router-dom';
 import { NAV_ITEMS } from '../shared/config/navItems';
 import { NavbarProps } from '../shared/types/types';

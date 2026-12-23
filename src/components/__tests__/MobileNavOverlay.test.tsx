@@ -4,12 +4,12 @@ import { NAV_ITEMS } from '../../shared/config/navItems';
 
 const mockProps = {
   open: true,
-  onClose: jest.fn(),
+  onClose: vi.fn(),
   selectedRoute: '/',
 };
 
 describe('MobileNavOverlay', () => {
-  beforeEach(() => { jest.clearAllMocks(); });
+  beforeEach(() => { vi.clearAllMocks(); });
   it('renders nav links when open', () => {
     render(<MobileNavOverlay {...mockProps} />);
     NAV_ITEMS.forEach(({ label }) => {

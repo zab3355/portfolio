@@ -11,5 +11,5 @@
     "resolveJsonModule": true,
     "skipLibCheck": true
   },
-  "include": ["server/**/*.ts", "types/**/*.d.ts"]
+  "include": ["server/**/*.ts"]
 }

@@ -9,3 +9,6 @@ build/
 *.key
 deploy_key*
 secrets/
+
+# API build output
+api/dist/

@@ -7,6 +7,8 @@ import cors from "cors";
 dotenv.config();
 
 const app = express();
+app.disable("x-powered-by");
+app.set("trust proxy", 1);
 
 app.use(
   cors({
@@ -19,7 +21,26 @@ app.use(
     methods: ['POST', 'GET', 'OPTIONS'],
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: "20kb" }));
+
+const CONTACT_WINDOW_MS = 15 * 60 * 1000;
+const CONTACT_MAX = 5;
+const contactHits = new Map<string, { start: number; count: number }>();
+const contactRateLimited = (ip: string) => {
+  const now = Date.now();
+  const entry = contactHits.get(ip);
+  if (!entry || now - entry.start > CONTACT_WINDOW_MS) {
+    if (contactHits.size > 10_000) contactHits.clear();
+    contactHits.set(ip, { start: now, count: 1 });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > CONTACT_MAX;
+};
+
+const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+const isStr = (v: unknown, max: number): v is string =>
+  typeof v === "string" && v.trim().length > 0 && v.length <= max;
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
@@ -36,23 +57,55 @@ app.post("/api/contact", async (req, res) => {
       .json({ success: false, message: "All fields are required." });
   }
 
-  if (!turnstileToken) {
+  if (
+    !isStr(name, 100) ||
+    !isStr(email, 254) ||
+    !EMAIL_RE.test(email) ||
+    !isStr(subject, 200) ||
+    /[\r\n]/.test(name + email + subject) ||
+    !isStr(message, 5000)
+  ) {
+    return res
+      .status(400)
+      .json({ success: false, message: "Invalid input." });
+  }
+
+  if (contactRateLimited(req.ip || "unknown")) {
+    return res
+      .status(429)
+      .json({ success: false, message: "Too many messages. Please try again later." });
+  }
+
+  if (typeof turnstileToken !== "string" || !turnstileToken || turnstileToken.length > 2048) {
     return res
       .status(400)
       .json({ success: false, message: "Captcha verification failed." });
   }
 
-  const verifyParams = new URLSearchParams({
-    secret: process.env.TURNSTILE_SECRET_KEY || "",
-    response: turnstileToken,
-    remoteip: req.ip || "",
-  });
-  const verifyRes = await fetch(
-    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-    { method: "POST", body: verifyParams }
-  );
-  const verifyBody = await verifyRes.json();
-  if (!verifyBody.success) {
+  if (!process.env.TURNSTILE_SECRET_KEY) {
+    console.error("TURNSTILE_SECRET_KEY is not configured");
+    return res
+      .status(500)
+      .json({ success: false, message: "Failed to send message." });
+  }
+
+  let verified = false;
+  try {
+    const verifyParams = new URLSearchParams({
+      secret: process.env.TURNSTILE_SECRET_KEY,
+      response: turnstileToken,
+      remoteip: req.ip || "",
+    });
+    const verifyRes = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      { method: "POST", body: verifyParams, signal: AbortSignal.timeout(10_000) }
+    );
+    const verifyBody = await verifyRes.json();
+    verified = verifyBody?.success === true;
+  } catch (err) {
+    console.error("Turnstile verification error", err);
+  }
+  if (!verified) {
     return res
       .status(400)
       .json({ success: false, message: "Captcha verification failed." });
