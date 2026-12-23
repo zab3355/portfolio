@@ -3,11 +3,11 @@ import { render } from '../../test-utils';
 import BinaryRain from '../BinaryRain';
 import useRafMousemove from '../../hooks/useRafMousemove';
 
-jest.mock('../../hooks/useRafMousemove', () => jest.fn());
+vi.mock('../../hooks/useRafMousemove', () => ({ default: vi.fn() }));
 
 const mockCtx = {
-  fillRect: jest.fn(),
-  fillText: jest.fn(),
+  fillRect: vi.fn(),
+  fillText: vi.fn(),
   font: '',
   fillStyle: '',
   globalAlpha: 1,
@@ -15,16 +15,16 @@ const mockCtx = {
 
 beforeAll(() => {
   // jsdom has no canvas implementation — provide minimal mock
-  HTMLCanvasElement.prototype.getContext = jest.fn(() => mockCtx as any);
+  HTMLCanvasElement.prototype.getContext = vi.fn(() => mockCtx as any);
   // ResizeObserver not available in jsdom
-  (global as any).ResizeObserver = jest.fn().mockImplementation(() => ({
-    observe: jest.fn(),
-    disconnect: jest.fn(),
-  }));
+  (globalThis as any).ResizeObserver = class {
+    observe = vi.fn();
+    disconnect = vi.fn();
+  };
 });
 
 afterEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 });
 
 describe('BinaryRain', () => {

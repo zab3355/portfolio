@@ -1,5 +1,5 @@
 import { styled } from '@mui/material/styles';
-import { ReactComponent as Arrows } from '../../assets/icons/arrows.svg';
+import Arrows from '../../assets/icons/arrows.svg?react';
 
 const ArrowsButton = styled(Arrows)({
     width: '60px',

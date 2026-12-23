@@ -3,16 +3,16 @@ import { render, screen, fireEvent } from '../../test-utils';
 import Projects from '../projects';
 import { projectBoxes } from '../../constants/constants';
 
-jest.mock('framer-motion', () => {
-  const ReactMock = require('react');
+vi.mock('framer-motion', async () => {
+  const ReactMock = await import('react');
   const MockDiv = ReactMock.forwardRef(({ children, ...props }: any, ref: any) =>
     ReactMock.createElement('div', { ...props, ref }, children)
   );
   return {
     motion: { div: MockDiv },
-    useMotionValue: (init: number) => ({ set: jest.fn(), get: () => init }),
+    useMotionValue: (init: number) => ({ set: vi.fn(), get: () => init }),
     useSpring: (v: any) => v,
-    useTransform: () => ({ get: jest.fn() }),
+    useTransform: () => ({ get: vi.fn() }),
   };
 });
 
