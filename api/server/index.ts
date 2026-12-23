@@ -8,8 +8,6 @@ dotenv.config();
 
 const app = express();
 app.disable("x-powered-by");
-// SECURITY: behind host nginx — needed so req.ip is the real client IP
-// (sent to Turnstile and used for rate limiting) rather than 127.0.0.1.
 app.set("trust proxy", 1);
 
 app.use(
@@ -25,7 +23,6 @@ app.use(
 );
 app.use(express.json({ limit: "20kb" }));
 
-// SECURITY: simple per-IP throttle for the contact form (in memory).
 const CONTACT_WINDOW_MS = 15 * 60 * 1000;
 const CONTACT_MAX = 5;
 const contactHits = new Map<string, { start: number; count: number }>();
@@ -60,7 +57,6 @@ app.post("/api/contact", async (req, res) => {
       .json({ success: false, message: "All fields are required." });
   }
 
-  // SECURITY: enforce types/lengths and a sane email (used as Reply-To header).
   if (
     !isStr(name, 100) ||
     !isStr(email, 254) ||
@@ -93,9 +89,6 @@ app.post("/api/contact", async (req, res) => {
       .json({ success: false, message: "Failed to send message." });
   }
 
-  // SECURITY: this used to run outside try/catch. In Express 4 a rejected
-  // await here (Cloudflare unreachable / bad JSON) became an unhandled
-  // rejection that crashes the Node process — a remote DoS.
   let verified = false;
   try {
     const verifyParams = new URLSearchParams({
