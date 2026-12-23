@@ -7,6 +7,7 @@ import nbc3 from '../assets/images/projects/nbc3.png';
 
 import constructionImage from '../assets/images/construction.png';
 import miseBannerSvg from '../assets/images/mise-banner.svg';
+import frenchPressBannerSvg from '../assets/images/frenchpress-banner.svg';
 
 // Mindex section images
 import mindexImage1 from '../assets/images/projects/mindex1.jpg';
@@ -419,6 +420,43 @@ export const miseData: ProjectData = {
         '<strong>Backend:</strong> Express 5 + TypeScript, Groq API (llama-3.1-8b-instant), Unsplash API, Node-fetch, Zod 4.',
         '<strong>DevOps:</strong> Docker Compose for local and production deployments, Nginx for serving static files.',
         'The server and frontend each run in their own Docker container. Docker Compose wires them together with container networking so the frontend talks to the API at http://api:3001.',
+      ],
+    },
+  ],
+};
+
+export const frenchPressData: ProjectData = {
+  slug: 'frenchPress',
+  title: 'French Press Calculator',
+  subtitle: 'Personal Project',
+  tag: 'Personal',
+  heroImage: frenchPressBannerSvg,
+  overviewBullets: [
+    "<strong>Live Site:</strong> <a href='https://frenchpress.zabrown.com/' target='_blank'>frenchpress.zabrown.com</a>",
+    "<strong>GitHub:</strong> <a href='https://github.com/zab3355/frenchPressCalculator' target='_blank'>github.com/zab3355/frenchPressCalculator</a>",
+    '<strong>Project Type:</strong> Individual',
+    '<strong>Stack:</strong> Angular, TypeScript, SSR, Spring Boot (Java 21), PostgreSQL, Google OAuth, Docker',
+  ],
+  sections: [
+    {
+      title: 'What is the French Press Calculator?',
+      body: "The French Press Calculator started as a simple utility: enter how many grams of coffee you're using and it instantly tells you how much water you need, based on a ratio of 15 grams of coffee per cup of water. It has since grown into a full brewing companion with calculators for French press, espresso, matcha, and cocktails, plus a personal dashboard for signed-in users.",
+    },
+    {
+      title: 'How It Works',
+      body: [
+        'Enter your coffee amount (or pick a quick preset like 30g, 45g, or 60g) and the required water is calculated instantly in cups and liters.',
+        'Reactive forms with validation and signal-based computed state keep the results in sync as you type.',
+        'Signing in with Google lets you log drinks, save your preferences, and view your history on a personal dashboard.',
+      ],
+    },
+    {
+      title: 'Architecture',
+      body: [
+        '<strong>Frontend:</strong> Angular with standalone components, signals, and reactive forms, server-side rendered for fast first loads.',
+        '<strong>Backend:</strong> Spring Boot 3 on Java 21 with Spring Security OAuth2 (Google login), Spring Data JPA, and Flyway migrations on PostgreSQL.',
+        '<strong>Quality:</strong> Unit tests with 80%+ coverage on the frontend, Testcontainers-backed integration tests on the API, and ESLint, Prettier, and Husky pre-commit hooks.',
+        '<strong>DevOps:</strong> Docker Compose runs the UI, API, and database, served behind Nginx.',
       ],
     },
   ],
