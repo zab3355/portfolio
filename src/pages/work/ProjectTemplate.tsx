@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useEffect } from 'react';
 import { Box, List, ListItem, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import ReactPlayer from 'react-player/youtube';
+import ResponsiveVideo from '../../shared/components/ResponsiveVideo';
 import PageHeroBanner from '../../shared/components/PageHeroBanner';
 import SectionHeader from '../../shared/components/sectionHeader';
 import { ProjectData } from '../../data/projectData';
@@ -149,7 +149,7 @@ const ProjectTemplate: React.FC<ProjectTemplateProps> = ({
         {hasHeroMedia && (
           <ImageContainer>
             {videoUrl ? (
-              <ReactPlayer url={videoUrl} width="100%" />
+              <ResponsiveVideo url={videoUrl} />
             ) : (
               <ProjectImage
                 src={heroImage}
@@ -187,7 +187,7 @@ const ProjectTemplate: React.FC<ProjectTemplateProps> = ({
         const mediaBlock = hasMedia ? (
           <SectionImageContainer imageOnLeft={imageOnLeft}>
             {section.videoUrl ? (
-              <ReactPlayer url={section.videoUrl} width="100%" />
+              <ResponsiveVideo url={section.videoUrl} />
             ) : (
               <ProjectImage
                 src={section.image}

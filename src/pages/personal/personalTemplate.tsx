@@ -1,6 +1,6 @@
 import { Box, List, ListItem, Typography } from '@mui/material';
 import { useMediaQuery, useTheme } from '@mui/system';
-import ReactPlayer from 'react-player/youtube';
+import ResponsiveVideo from '../../shared/components/ResponsiveVideo';
 import PageHeroBanner from '../../shared/components/PageHeroBanner';
 import SectionHeader from '../../shared/components/sectionHeader';
 import {
@@ -49,7 +49,7 @@ const PersonalTemplate =({ title, title2, description, images, videoHeaderUrl, t
                   <img src={images[0]} onClick={() => { expandImage(images[0]) }} alt={`${title} screenshot`} style={{ width: '100%', height: 'auto' }} loading="lazy" />
                 ) : null
               ) : (
-                <ReactPlayer url={videoHeaderUrl} />
+                <ResponsiveVideo url={videoHeaderUrl} />
               )}
             </ImageContainer>
             <TextContainer>
@@ -101,7 +101,7 @@ const PersonalTemplate =({ title, title2, description, images, videoHeaderUrl, t
                   <img src={images[0]} onClick={() => expandImage(images[0])} alt={`${title} screenshot`} style={{ width: '100%', height: 'auto' }} loading="lazy" />
                 ) : null
               ) : (
-                <ReactPlayer width='100%' height='auto' url={videoHeaderUrl} />
+                <ResponsiveVideo url={videoHeaderUrl} />
               )}
             </ImageContainer>
             <TextContainer>
