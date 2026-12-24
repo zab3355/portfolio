@@ -62,7 +62,7 @@ const WorkTemplate = ({ title, title2, description, images, videoHeaderUrl, titl
               {!videoHeaderUrl ? (
                 images[0] ? renderMedia(images[0], `${title} screenshot`) : null
               ) : (
-                <ResponsiveVideo url={videoHeaderUrl} />
+                <ResponsiveVideo url={videoHeaderUrl} title={title} />
               )}
             </ImageContainer>
             <TextContainer>
@@ -138,7 +138,7 @@ const WorkTemplate = ({ title, title2, description, images, videoHeaderUrl, titl
               {!videoHeaderUrl ? (
                 images[0] ? renderMedia(images[0], `${title} screenshot`) : null
               ) : (
-                <ResponsiveVideo url={videoHeaderUrl} />
+                <ResponsiveVideo url={videoHeaderUrl} title={title} />
               )}
             </ImageContainer>
             <TextContainer>

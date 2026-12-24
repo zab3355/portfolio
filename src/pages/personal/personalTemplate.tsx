@@ -49,7 +49,7 @@ const PersonalTemplate =({ title, title2, description, images, videoHeaderUrl, t
                   <img src={images[0]} onClick={() => { expandImage(images[0]) }} alt={`${title} screenshot`} style={{ width: '100%', height: 'auto' }} loading="lazy" />
                 ) : null
               ) : (
-                <ResponsiveVideo url={videoHeaderUrl} />
+                <ResponsiveVideo url={videoHeaderUrl} title={title} />
               )}
             </ImageContainer>
             <TextContainer>
@@ -101,7 +101,7 @@ const PersonalTemplate =({ title, title2, description, images, videoHeaderUrl, t
                   <img src={images[0]} onClick={() => expandImage(images[0])} alt={`${title} screenshot`} style={{ width: '100%', height: 'auto' }} loading="lazy" />
                 ) : null
               ) : (
-                <ResponsiveVideo url={videoHeaderUrl} />
+                <ResponsiveVideo url={videoHeaderUrl} title={title} />
               )}
             </ImageContainer>
             <TextContainer>
