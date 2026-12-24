@@ -66,7 +66,9 @@ const SectionHeader = ({ title, codeLabel, sx }: SectionHeaderProps) => {
           fontFamily: 'Poppins',
           fontWeight: 700,
           fontSize: { xs: '28px', sm: '42px' },
-          lineHeight: 1,
+          // Room below the baseline so the clipped gradient covers descenders (g, y, p).
+          lineHeight: 1.2,
+          paddingBottom: '0.08em',
           width: 'fit-content',
           background: `linear-gradient(135deg, ${theme.palette.text.primary} 40%, ${accent} 65%, ${theme.palette.text.primary} 90%)`,
           backgroundClip: 'text',
