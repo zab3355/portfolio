@@ -120,6 +120,8 @@ const BinaryRain = ({ variant = 'default', intensity = 'default' }: BinaryRainPr
       ? (isMobile ? 120 : 90)
       : (isMobile ? 100 : 60);
     let lastTime = 0;
+    let running = false;
+    let onScreen = true;
     const animate = (time: number) => {
       if (time - lastTime >= targetInterval) {
         draw();
@@ -127,7 +129,24 @@ const BinaryRain = ({ variant = 'default', intensity = 'default' }: BinaryRainPr
       }
       rafRef.current = requestAnimationFrame(animate);
     };
-    rafRef.current = requestAnimationFrame(animate);
+    // Only animate while the canvas is on screen and the tab is visible.
+    const syncRunning = () => {
+      const shouldRun = onScreen && !document.hidden;
+      if (shouldRun && !running) {
+        running = true;
+        rafRef.current = requestAnimationFrame(animate);
+      } else if (!shouldRun && running) {
+        running = false;
+        cancelAnimationFrame(rafRef.current);
+      }
+    };
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      syncRunning();
+    });
+    visibilityObserver.observe(canvas);
+    document.addEventListener('visibilitychange', syncRunning);
+    syncRunning();
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
@@ -136,6 +155,8 @@ const BinaryRain = ({ variant = 'default', intensity = 'default' }: BinaryRainPr
 
     return () => {
       cancelAnimationFrame(rafRef.current);
+      visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', syncRunning);
       resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('mouseleave', onMouseLeave);

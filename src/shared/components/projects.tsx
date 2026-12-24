@@ -8,13 +8,15 @@ import { projectText, projectBoxes } from '../constants/constants';
 
 const BoxesContainer = styled(Box)(({ theme }) => ({
   display: 'grid',
-  gridTemplateColumns: 'repeat(2, 1fr)',
-  gap: '3rem',
-  padding: '8rem',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: 'clamp(1.5rem, 4vw, 4rem)',
+  width: '100%',
+  maxWidth: 1600,
+  margin: '0 auto',
+  padding: 'clamp(2rem, 6vw, 6rem)',
+  boxSizing: 'border-box',
   [theme.breakpoints.down('sm')]: {
-    gridTemplateColumns: '1fr',
-    padding: '2rem',
-    paddingBottom: '2rem',
+    gridTemplateColumns: 'minmax(0, 1fr)',
   },
 }));
 
@@ -24,8 +26,7 @@ const BoxItem = styled(motion.div)({
   justifyContent: 'center',
   alignItems: 'center',
   position: 'relative',
-  justifySelf: 'center',
-  width: 'fit-content',
+  width: '100%',
   border: '2px solid transparent',
   transition: 'border-color 0.3s, transform 0.3s, box-shadow 0.3s',
   '&:hover .project-image': {
@@ -89,7 +90,11 @@ const FilterImage = styled('img')(({ theme }) => ({
   `,
   backgroundSize: 'calc(100% - var(--_o)) calc(100% - var(--_o))',
   backgroundRepeat: 'no-repeat',
-  width: '70%',
+  width: '100%',
+  aspectRatio: '1 / 1',
+  objectFit: 'cover',
+  boxSizing: 'border-box',
+  display: 'block',
   transition: '.5s',
   cursor: 'pointer',
   position: 'relative',
@@ -97,9 +102,6 @@ const FilterImage = styled('img')(({ theme }) => ({
   '&:hover': {
     backgroundPosition: '0px 0px',
     backgroundSize: 'calc(100% - var(--offset)) calc(100% - var(--offset))',
-  },
-  [theme.breakpoints.down('sm')]: {
-    width: '90%',
   },
 } as any));
 

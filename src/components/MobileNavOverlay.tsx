@@ -1,10 +1,11 @@
+import { useEffect, useState } from 'react';
 import { Box, Typography, IconButton } from '@mui/material';
 import { styled, useTheme } from '@mui/material/styles';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { CloseRounded } from '@mui/icons-material';
 import { NAV_ITEMS } from '../shared/config/navItems';
-import BinaryRain from '../shared/components/BinaryRain';
+import { softGlow } from '../shared/styles/softGlow';
 
 interface MobileNavOverlayProps {
   open: boolean;
@@ -30,64 +31,57 @@ const NavContainer = styled(motion.nav)({
   width: '100%',
 });
 
-const Orb = styled(motion.div)({
+const Glow = styled('div', {
+  shouldForwardProp: (prop) => prop !== 'color',
+})<{ color: string }>(({ color }) => ({
   position: 'absolute',
   borderRadius: '50%',
-  filter: 'blur(100px)',
-  opacity: 0.18,
+  background: softGlow(color),
+  opacity: 0.35,
   pointerEvents: 'none',
-});
-
-const RainOverlay = styled(Box)({
-  position: 'absolute',
-  inset: 0,
-  opacity: 0.06,
-  pointerEvents: 'none',
-  zIndex: 0,
-});
+}));
 
 const easeOut: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const easeIn: [number, number, number, number] = [0.7, 0, 0.84, 0];
 
+// Transform and opacity only, so the reveal stays on the compositor.
 const overlayVariants = {
-  hidden: { clipPath: 'inset(0 0 100% 0)', opacity: 0 },
-  visible: {
-    clipPath: 'inset(0 0 0% 0)',
-    opacity: 1,
-    transition: { duration: 0.55, ease: easeOut },
-  },
-  exit: {
-    clipPath: 'inset(0 0 100% 0)',
+  hidden: {
+    y: '-100%',
     opacity: 0,
-    transition: { duration: 0.4, ease: easeIn },
+    transition: { duration: 0.35, ease: easeIn },
+    transitionEnd: { visibility: 'hidden' as const },
+  },
+  visible: {
+    visibility: 'visible' as const,
+    y: '0%',
+    opacity: 1,
+    transition: { duration: 0.45, ease: easeOut },
   },
 };
 
 const linkContainerVariants = {
-  hidden: {},
+  hidden: { transition: { staggerChildren: 0.04, staggerDirection: -1 as const } },
   visible: { transition: { staggerChildren: 0.07, delayChildren: 0.2 } },
-  exit: { transition: { staggerChildren: 0.04, staggerDirection: -1 as const } },
 };
 
 const linkVariants = {
-  hidden: { opacity: 0, x: -40 },
+  hidden: { opacity: 0, x: -40, transition: { duration: 0.12 } },
   visible: {
     opacity: 1,
     x: 0,
     transition: { type: 'spring' as const, stiffness: 240, damping: 26 },
   },
-  exit: { opacity: 0, x: -20, transition: { duration: 0.12 } },
 };
 
 const closeVariants = {
-  hidden: { opacity: 0, rotate: -90, scale: 0.6 },
+  hidden: { opacity: 0, rotate: -90, scale: 0.6, transition: { duration: 0.15 } },
   visible: {
     opacity: 1,
     rotate: 0,
     scale: 1,
     transition: { delay: 0.35, type: 'spring' as const, stiffness: 300, damping: 22 },
   },
-  exit: { opacity: 0, rotate: 90, scale: 0.6, transition: { duration: 0.15 } },
 };
 
 const MobileNavOverlay = ({ open, onClose, selectedRoute }: MobileNavOverlayProps) => {
@@ -95,38 +89,42 @@ const MobileNavOverlay = ({ open, onClose, selectedRoute }: MobileNavOverlayProp
   const { orb1 } = theme.palette.custom.splash;
   const accent = theme.palette.custom.orangePalette.background;
 
+  // Build the overlay once the page is idle (or on first open) and keep it
+  // mounted, so opening the menu only runs the animation.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    if (mounted) return;
+    if (open) {
+      setMounted(true);
+      return;
+    }
+    const mount = () => setMounted(true);
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(mount, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = globalThis.setTimeout(mount, 1500);
+    return () => globalThis.clearTimeout(id);
+  }, [open, mounted]);
+
+  if (!mounted) return null;
+
   return (
-    <AnimatePresence>
-      {open && (
         <OverlayContainer
           variants={overlayVariants}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
+          initial={open ? 'hidden' : false}
+          animate={open ? 'visible' : 'hidden'}
+          inert={!open}
+          aria-hidden={!open}
           style={{ zIndex: theme.zIndex.appBar + 10 }}
         >
-          <RainOverlay>
-            <BinaryRain variant="banner" />
-          </RainOverlay>
-
-          <Orb
-            style={{ width: 380, height: 380, top: '-10%', right: '-12%', background: orb1 }}
-            animate={{ x: [0, 24, -12, 0], y: [0, 18, -10, 0] }}
-            transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <Orb
-            style={{ width: 200, height: 200, bottom: '5%', left: '-5%', background: accent }}
-            animate={{ x: [0, -14, 8, 0], y: [0, 12, -6, 0] }}
-            transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-          />
+          <Glow color={orb1} style={{ width: 520, height: 520, top: '-20%', right: '-30%' }} />
+          <Glow color={accent} style={{ width: 320, height: 320, bottom: '-5%', left: '-20%' }} />
 
           {/* Close button */}
           <Box
             component={motion.div}
             variants={closeVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
             sx={{ position: 'absolute', top: 20, right: 20, zIndex: 10 }}
           >
             <motion.div
@@ -144,7 +142,6 @@ const MobileNavOverlay = ({ open, onClose, selectedRoute }: MobileNavOverlayProp
                   borderRadius: '50%',
                   width: 44,
                   height: 44,
-                  backdropFilter: 'blur(8px)',
                   transition: 'background-color 0.2s, border-color 0.2s, color 0.2s',
                   '&:hover': {
                     backgroundColor: 'rgba(255,255,255,0.08)',
@@ -159,12 +156,7 @@ const MobileNavOverlay = ({ open, onClose, selectedRoute }: MobileNavOverlayProp
           </Box>
 
           {/* Nav links */}
-          <NavContainer
-            variants={linkContainerVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-          >
+          <NavContainer variants={linkContainerVariants}>
             {NAV_ITEMS.map(({ path, label }) => {
               const isActive = selectedRoute === path;
               return (
@@ -219,8 +211,6 @@ const MobileNavOverlay = ({ open, onClose, selectedRoute }: MobileNavOverlayProp
             })}
           </NavContainer>
         </OverlayContainer>
-      )}
-    </AnimatePresence>
   );
 };
 
