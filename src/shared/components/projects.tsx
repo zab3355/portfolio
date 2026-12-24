@@ -205,6 +205,8 @@ const Projects = () => {
               className="project-image"
               src={box.imageUrl}
               alt={box.content}
+              loading="lazy"
+              decoding="async"
               onClick={() => navigate(box.link)}
             />
           </BoxItem>

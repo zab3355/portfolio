@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAppLoad } from '../context/AppLoadContext';
 import { Box, Typography, useTheme, useMediaQuery } from '@mui/material';
 import { styled } from '@mui/material/styles';
@@ -49,22 +49,23 @@ const ScrollIndicator = styled(Box)({
   cursor: 'pointer',
 });
 
-const ShimmerHeading = styled('h1')(({ theme }) => ({
+const ShimmerHeading = styled(motion.h1)(({ theme }) => ({
   fontFamily: 'Poppins',
   fontWeight: 700,
   fontSize: '75px',
   margin: 0,
   lineHeight: 1.1,
-  display: 'flex',
-  width: '100%',
-  flexWrap: 'wrap',
-  justifyContent: 'center',
   background: `linear-gradient(135deg, #ffffff 30%, ${theme.palette.custom.orangePalette.background} 60%, #ffffff 90%)`,
   backgroundClip: 'text',
   WebkitBackgroundClip: 'text',
   WebkitTextFillColor: 'transparent',
   backgroundSize: '200% auto',
-  animation: 'shimmer 4s linear infinite',
+  backgroundPosition: '100% center',
+  [theme.breakpoints.up('md')]: {
+    '@media (prefers-reduced-motion: no-preference)': {
+      animation: 'shimmer 4s linear infinite',
+    },
+  },
   [theme.breakpoints.down('sm')]: {
     fontSize: '32px',
   },
@@ -120,12 +121,12 @@ const ScrollLabel = styled(Typography, {
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.4, staggerChildren: 0.045 } },
+  visible: { opacity: 1, transition: { duration: 0.4, staggerChildren: 0.15 } },
 };
 
-const letterVariants = {
+const headingVariants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 200, damping: 20 } },
+  visible: { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 200, damping: 22 } },
 };
 
 const Home = () => {
@@ -142,8 +143,6 @@ const Home = () => {
     window.scrollTo({ top: window.innerHeight - navbarHeight, behavior: 'smooth' });
   }, [navbarHeight]);
 
-  const nameLetters = useMemo(() => splashText.title.split(''), []);
-
   return (
     <div>
       <SplashContainer>
@@ -155,13 +154,7 @@ const Home = () => {
           initial="hidden"
           animate="visible"
         >
-          <ShimmerHeading>
-            {nameLetters.map((char, i) => (
-              <motion.span key={i} variants={letterVariants} style={{ display: 'inline-block' }}>
-                {char === ' ' ? '\u00A0' : char}
-              </motion.span>
-            ))}
-          </ShimmerHeading>
+          <ShimmerHeading variants={headingVariants}>{splashText.title}</ShimmerHeading>
 
           <TypewriterWrapper>
             <Typewriter

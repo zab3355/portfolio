@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { styled } from '@mui/system';
-import bannerImage from '../../assets/images/banner.jpg';
+import bannerImage from '../../assets/images/banner.webp';
 
 interface PageLayoutProps {
     title: string;

@@ -26,7 +26,7 @@ export default function AppLoader() {
           key="app-loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
           style={{
             position: 'fixed',
             inset: 0,

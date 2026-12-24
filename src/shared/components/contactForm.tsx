@@ -15,7 +15,8 @@ import { Controller } from 'react-hook-form';
 import { Turnstile } from '@marsidev/react-turnstile';
 import useContactForm from '../hooks/useContactForm';
 import { contactForm, contactText } from '../constants/constants';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useInView } from 'framer-motion';
 import { ContactFormData } from '../types/types';
 
 const TURNSTILE_SITE_KEY = import.meta.env.REACT_APP_TURNSTILE_SITE_KEY || '';
@@ -118,6 +119,9 @@ export default function ContactForm() {
   const [success, setSuccess] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileWidgetKey, setTurnstileWidgetKey] = useState(0);
+  // The captcha script is only fetched once the form is close to the viewport.
+  const turnstileRef = useRef<HTMLDivElement>(null);
+  const showTurnstile = useInView(turnstileRef, { once: true, margin: '400px 0px' });
 
   const handleFormSubmit = async (data: ContactFormData) => {
     if (!turnstileToken) return;
@@ -233,14 +237,16 @@ export default function ContactForm() {
               </Grid>
 
               <Grid item xs={12}>
-                <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-                  <Turnstile
-                    key={turnstileWidgetKey}
-                    siteKey={TURNSTILE_SITE_KEY}
-                    onSuccess={setTurnstileToken}
-                    onExpire={() => setTurnstileToken(null)}
-                    onError={() => setTurnstileToken(null)}
-                  />
+                <Box ref={turnstileRef} sx={{ display: 'flex', justifyContent: 'flex-end', minHeight: 65 }}>
+                  {showTurnstile && (
+                    <Turnstile
+                      key={turnstileWidgetKey}
+                      siteKey={TURNSTILE_SITE_KEY}
+                      onSuccess={setTurnstileToken}
+                      onExpire={() => setTurnstileToken(null)}
+                      onError={() => setTurnstileToken(null)}
+                    />
+                  )}
                 </Box>
               </Grid>
 

@@ -12,7 +12,6 @@ const AccentWrapper = styled(Box)({
   display: 'flex',
   alignItems: 'center',
   marginTop: 12,
-  gap: '6px',
 });
 
 const AccentDot = styled(Box)(({ theme }) => ({

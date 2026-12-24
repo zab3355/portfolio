@@ -1,6 +1,6 @@
 import { Box, List, ListItem, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
-import aboutImage from '../../assets/images/about-img.png';
+import aboutImage from '../../assets/images/about-img.webp';
 import { aboutText } from '../constants/constants';
 import SectionHeader from './sectionHeader';
 
@@ -30,7 +30,7 @@ const About = () => {
   return (
     <ContentContainer>
       <ImageContainer>
-        <img src={aboutImage} alt="Zach Brown" style={{ width: '100%', borderRadius: '8px' }} />
+        <img src={aboutImage} alt="Zach Brown" loading="lazy" decoding="async" style={{ width: '100%', borderRadius: '8px' }} />
       </ImageContainer>
       <TextContainer>
         <SectionHeader title={aboutText.heading} />

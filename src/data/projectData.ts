@@ -1,23 +1,25 @@
 // NBCUniversal section images
-import nbcUniImage from '../assets/images/nbcuniversal.jpg';
-import nbc0 from '../assets/images/projects/nbc0.png';
-import nbc1 from '../assets/images/projects/nbc1.png';
-import nbc2 from '../assets/images/projects/nbc2.png';
-import nbc3 from '../assets/images/projects/nbc3.png';
+import nbcUniImage from '../assets/images/nbcuniversal.webp';
+import nbc0 from '../assets/images/projects/nbc0.webp';
+import nbc1 from '../assets/images/projects/nbc1.webp';
+import nbc2 from '../assets/images/projects/nbc2.webp';
+import nbc3 from '../assets/images/projects/nbc3.webp';
 
-import constructionImage from '../assets/images/construction.png';
 import miseBannerSvg from '../assets/images/mise-banner.svg';
+import miseLanding from '../assets/images/projects/mise-landing.webp';
+import miseRecipe from '../assets/images/projects/mise-recipe.webp';
+import miseMethod from '../assets/images/projects/mise-method.webp';
 import frenchPressBannerSvg from '../assets/images/frenchpress-banner.svg';
 
 // Mindex section images
-import mindexImage1 from '../assets/images/projects/mindex1.jpg';
+import mindexImage1 from '../assets/images/projects/mindex1.webp';
 import mindexImage2 from '../assets/images/projects/mindex2.png';
-import mindexImage3 from '../assets/images/projects/mindex3.png';
+import mindexImage3 from '../assets/images/projects/mindex3.webp';
 
 // Sandbox section images
 import sandboxImage1 from '../assets/images/projects/sandbox1.webp';
-import sandboxImage2 from '../assets/images/projects/sandbox2.jpg';
-import sandboxImage3 from '../assets/images/projects/sandboxhalf1.jpg';
+import sandboxImage2 from '../assets/images/projects/sandbox2.webp';
+import sandboxImage3 from '../assets/images/projects/sandboxhalf1.webp';
 import sandboxImage4 from '../assets/images/projects/sandbox3.png';
 
 // Wegmans section images
@@ -27,23 +29,23 @@ import wegmansImage3 from '../assets/images/projects/wegmans3.webp';
 import wegmansImage4 from '../assets/images/projects/wegmans4.webp';
 
 // Osmose section images
-import osmose1 from '../assets/images/projects/osmose1.png';
+import osmose1 from '../assets/images/projects/osmose1.webp';
 import osmose2 from '../assets/images/projects/osmose2.webp';
-import osmose3 from '../assets/images/projects/osmose3.png';
+import osmose3 from '../assets/images/projects/osmose3.webp';
 import osmose4 from '../assets/images/projects/osmose4.png';
 
 // SI section images
 import si1 from '../assets/images/projects/si1.webp';
 import si2 from '../assets/images/projects/si2.webp';
 import si3 from '../assets/images/projects/si3.webp';
-import si4 from '../assets/images/projects/si4.jpg';
+import si4 from '../assets/images/projects/si4.webp';
 
 // The Shore section images
 import theShoreImage1 from '../assets/images/projects/theshore1.webm';
 import theShoreImage2 from '../assets/images/projects/thrshore2.webp';
 
 // Weather Watcher section images
-import weatherWatcherImage1 from '../assets/images/projects/weatherwatcher1.jpg';
+import weatherWatcherImage1 from '../assets/images/projects/weatherwatcher1.webp';
 import weatherWatcherImage2 from '../assets/images/projects/weatherwatcher2.webp';
 import weatherWatcherImage3 from '../assets/images/projects/weatherWatcher3.webp';
 
@@ -393,33 +395,43 @@ export const miseData: ProjectData = {
     "<strong>Live Site:</strong> <a href='https://mise.zabrown.com/' target='_blank'>mise.zabrown.com</a>",
     "<strong>GitHub:</strong> <a href='https://github.com/zab3355/mise' target='_blank'>github.com/zab3355/mise</a>",
     '<strong>Project Type:</strong> Individual',
-    '<strong>Stack:</strong> React 19, TypeScript, Material-UI, Express, Groq API, Docker',
+    '<strong>Stack:</strong> React 19, TypeScript, Material UI 7, Vite, Express 5, Zod 4, Groq, Unsplash, Docker',
   ],
   sections: [
     {
       title: 'What is Mise?',
-      body: "Mise is a recipe app that uses Groq's LLM API to take any recipe name and generate a detailed, user-friendly version of it. What makes it different is that it doesn't just give you one recipe — it generates four variants at once: a base version, a meat version, a vegan version, and a gluten-free version. You can also scale ingredient quantities dynamically for any serving size. Unsplash integration pulls in a beautiful food photo to go with every recipe.",
-      image: constructionImage,
-      imageAlt: 'Mise recipe app — placeholder, replace with screenshot',
+      body: "Mise (as in mise en place) turns any dish name into a complete, cookable recipe. Type \"shakshuka\" or \"miso salmon\" and you get ingredients, method, cook time and difficulty, plus vegan, gluten-free and meat variants where they make sense. Quantities scale with the servings stepper, and every recipe is paired with a real food photo. The interface is designed like a food magazine: bold condensed headlines, black and white with a single red accent, and the photography doing the heavy lifting.",
+      image: miseLanding,
+      imageAlt: 'Mise landing page with the headline "What are we cooking tonight?" and a row of tonight\'s picks',
     },
     {
       title: 'How It Works',
       body: [
-        'Type any recipe name into the search bar and the Express backend sends a structured prompt to the Groq LLM.',
-        'Groq returns a JSON response that is validated end-to-end using Zod schemas to guarantee data integrity before it ever hits the UI.',
-        'A 24-hour caching layer on the server means popular recipes return instantly without hitting the API again.',
-        'The React frontend renders the recipe with variant tabs (Base, Meat, Vegan, Gluten-Free) and a servings selector that scales every ingredient automatically.',
+        'The Express API sends the dish name to an LLM on Groq using structured outputs, so the model has to answer with JSON that matches a recipe schema.',
+        'Every response is validated again with Zod on the server. Malformed or schema-breaking output is retried once and otherwise rejected, so the UI only ever receives a well-formed recipe.',
+        'Recipes and photo lookups are cached in memory for 24 hours with a bounded TTL cache, so popular dishes come back instantly and don\'t spend API quota twice.',
+        'On the client, a recipe hook cancels in-flight requests with AbortController when you search again, and dish photos are cached so switching back and forth never refetches.',
       ],
-      image: constructionImage,
-      imageAlt: 'Mise recipe generation — placeholder, replace with screenshot',
+      image: miseRecipe,
+      imageAlt: 'Mise recipe page for shakshuka with photo, variant tabs, servings stepper and ingredient list',
+    },
+    {
+      title: 'Design',
+      body: [
+        'Food-magazine layout: condensed display type, heavy black rules, numbered "Tonight\'s picks" and amount-first ingredient lists.',
+        'One theme drives everything: custom typography variants and palette tokens in the MUI theme instead of one-off inline styles.',
+        'Variant tabs and the servings stepper recompute quantities locally, so changing servings never calls the API.',
+      ],
+      image: miseMethod,
+      imageAlt: 'Mise method section with large numbered steps',
     },
     {
       title: 'Architecture',
       body: [
-        '<strong>Frontend:</strong> React 19 + TypeScript, Material-UI 7, Vite 7, Zod 4 for client-side validation.',
-        '<strong>Backend:</strong> Express 5 + TypeScript, Groq API (llama-3.1-8b-instant), Unsplash API, Node-fetch, Zod 4.',
-        '<strong>DevOps:</strong> Docker Compose for local and production deployments, Nginx for serving static files.',
-        'The server and frontend each run in their own Docker container. Docker Compose wires them together with container networking so the frontend talks to the API at http://api:3001.',
+        '<strong>Frontend:</strong> React 19 + TypeScript, Material UI 7, Vite, and Zod 4 to validate every API response on the client too.',
+        '<strong>Backend:</strong> Express 5 + TypeScript, Groq structured outputs, Unsplash for photos, Zod 4 validation, typed environment config and per-IP rate limiting.',
+        '<strong>Delivery:</strong> each service ships as its own non-root Docker image built and published by GitHub Actions, run with Docker Compose behind Nginx with HTTPS and security headers.',
+        '<strong>Quality:</strong> Vitest suites on both sides, with lint, build, tests and a dependency audit on every pull request, and pinned dependency versions.',
       ],
     },
   ],
