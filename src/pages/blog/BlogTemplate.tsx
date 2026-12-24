@@ -1,17 +1,9 @@
-import { ReactNode, Suspense, lazy } from 'react';
-import { Box, Avatar, Chip, Typography, CircularProgress } from '@mui/material';
+import { ReactNode } from 'react';
+import { Box, Avatar, Chip, Typography } from '@mui/material';
 import { styled, useTheme } from '@mui/material/styles';
 import { BlogAuthor, BlogMedia } from '../../shared/types/types';
+import ResponsiveVideo from '../../shared/components/ResponsiveVideo';
 
-const ReactPlayer = lazy(() => import('react-player/youtube'));
-
-function PlayerFallback() {
-  return (
-  <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', aspectRatio: '16/9', backgroundColor: 'action.hover', borderRadius: 2 }}>
-    <CircularProgress size={32} />
-  </Box>
-  );
-}
 
 const HeroImage = styled('img')({
   width: '100%',
@@ -104,10 +96,8 @@ export default function BlogTemplate({
         {allYoutube && (
           <Box sx={{ display: 'flex', gap: 2, mt: 4, flexDirection: { xs: 'column', sm: 'row' } }}>
             {media.map((item, idx) => (
-              <Box key={idx} sx={{ flex: 1, borderRadius: 2, overflow: 'hidden', aspectRatio: '16/9' }}>
-                <Suspense fallback={<PlayerFallback />}>
-                  <ReactPlayer url={item.src} width="100%" height="100%" controls />
-                </Suspense>
+              <Box key={idx} sx={{ flex: 1 }}>
+                <ResponsiveVideo url={item.src} title={title} />
               </Box>
             ))}
           </Box>
@@ -116,11 +106,7 @@ export default function BlogTemplate({
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 4 }}>
             {media.map((item, idx) =>
               item.type === 'image' ? null : item.type === 'youtube' ? (
-                <Box key={idx} sx={{ borderRadius: 2, overflow: 'hidden', aspectRatio: '16/9' }}>
-                  <Suspense fallback={<PlayerFallback />}>
-                    <ReactPlayer url={item.src} width="100%" height="100%" controls />
-                  </Suspense>
-                </Box>
+                <ResponsiveVideo key={idx} url={item.src} title={title} />
               ) : (
                 <HostedVideo key={idx} src={item.src} controls preload="metadata" />
               )

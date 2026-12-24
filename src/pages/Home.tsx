@@ -55,6 +55,7 @@ const ShimmerHeading = styled(motion.h1)(({ theme }) => ({
   fontSize: '75px',
   margin: 0,
   lineHeight: 1.1,
+  paddingBottom: '0.1em',
   background: `linear-gradient(135deg, #ffffff 30%, ${theme.palette.custom.orangePalette.background} 60%, #ffffff 90%)`,
   backgroundClip: 'text',
   WebkitBackgroundClip: 'text',

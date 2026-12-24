@@ -149,7 +149,7 @@ const ProjectTemplate: React.FC<ProjectTemplateProps> = ({
         {hasHeroMedia && (
           <ImageContainer>
             {videoUrl ? (
-              <ResponsiveVideo url={videoUrl} />
+              <ResponsiveVideo url={videoUrl} title={title} />
             ) : (
               <ProjectImage
                 src={heroImage}
@@ -187,7 +187,7 @@ const ProjectTemplate: React.FC<ProjectTemplateProps> = ({
         const mediaBlock = hasMedia ? (
           <SectionImageContainer imageOnLeft={imageOnLeft}>
             {section.videoUrl ? (
-              <ResponsiveVideo url={section.videoUrl} />
+              <ResponsiveVideo url={section.videoUrl} title={section.title || title} />
             ) : (
               <ProjectImage
                 src={section.image}
