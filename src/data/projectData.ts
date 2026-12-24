@@ -336,9 +336,10 @@ export const theShoreData: ProjectData = {
   tag: 'Personal',
   videoUrl: 'https://www.youtube.com/embed/hZF0-wsWT6g',
   overviewBullets: [
-    "<strong>Project URL:</strong> <a href='https://designed.cad.rit.edu/nmcapstone/project/the-shore'>Click here to interact!</a>",
+    "<strong>Live Site:</strong> <a href='https://ashore.zabrown.com/' target='_blank' rel='noopener noreferrer'>ashore.zabrown.com</a>",
+    "<strong>GitHub:</strong> <a href='https://github.com/zab3355/A-Shore' target='_blank' rel='noopener noreferrer'>github.com/zab3355/A-Shore</a>",
     '<strong>Project Type:</strong> Team',
-    '<strong>Technologies:</strong> Angular CLI, Heroku, MongoDB, Adobe Creative Cloud, Figma',
+    '<strong>Technologies:</strong> Angular, Node.js, Express, MongoDB, Redis, Docker, Adobe Creative Cloud, Figma',
     '<strong>Languages:</strong> Typescript, JavaScript, HTML, SCSS',
   ],
   sections: [

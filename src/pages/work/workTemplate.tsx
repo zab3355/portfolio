@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Box, List, ListItem } from '@mui/material';
 import { useMediaQuery, useTheme } from '@mui/system';
-import ReactPlayer from 'react-player/youtube';
+import ResponsiveVideo from '../../shared/components/ResponsiveVideo';
 import PageHeroBanner from '../../shared/components/PageHeroBanner';
 import SectionHeader from '../../shared/components/sectionHeader';
 import { useAppLoad } from '../../context/AppLoadContext';
@@ -62,7 +62,7 @@ const WorkTemplate = ({ title, title2, description, images, videoHeaderUrl, titl
               {!videoHeaderUrl ? (
                 images[0] ? renderMedia(images[0], `${title} screenshot`) : null
               ) : (
-                <ReactPlayer url={videoHeaderUrl} />
+                <ResponsiveVideo url={videoHeaderUrl} />
               )}
             </ImageContainer>
             <TextContainer>
@@ -138,7 +138,7 @@ const WorkTemplate = ({ title, title2, description, images, videoHeaderUrl, titl
               {!videoHeaderUrl ? (
                 images[0] ? renderMedia(images[0], `${title} screenshot`) : null
               ) : (
-                <ReactPlayer width='100%' height='auto' url={videoHeaderUrl} />
+                <ResponsiveVideo url={videoHeaderUrl} />
               )}
             </ImageContainer>
             <TextContainer>

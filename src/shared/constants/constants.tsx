@@ -211,16 +211,17 @@ export const theShoreConstants = {
   title: 'The Shore',
   title2: 'Personal Project',
   description: [
-    "<strong>Project URL:</strong> <a href='https://designed.cad.rit.edu/nmcapstone/project/the-shore'>Click here to interact!</a>",
+    "<strong>Live Site:</strong> <a href='https://ashore.zabrown.com/' target='_blank' rel='noopener noreferrer'>ashore.zabrown.com</a>",
+    "<strong>GitHub:</strong> <a href='https://github.com/zab3355/A-Shore' target='_blank' rel='noopener noreferrer'>github.com/zab3355/A-Shore</a>",
     "<strong>Project Type:</strong> Team",
-    "<strong>Technologies:</strong> Angular CLI, Heroku, MongoDB, Adobe Creative Cloud, Figma",
+    "<strong>Technologies:</strong> Angular, Node.js, Express, MongoDB, Redis, Docker, Adobe Creative Cloud, Figma",
     "<strong>Languages:</strong> Typescript, JavaScript, HTML, SCSS"
   ],
   images: ['', theShoreImage2, theShoreImage1],
   titleSection2: 'The Shore',
   descriptionSection2: ['The Shore is an interactive web experience that will help connect and uplift people who feel disconnected, alone, or detached as a result of these difficult times by creating a space for users to release their emotions in a safe environment and see the impact that their words can have.'],
   titleSection3: 'The Shore',
-  descriptionSection3: ["Our team created a webpage where you can view more details on this project and the live application! Click the project link above for more."],
+  descriptionSection3: ["The Shore is live again at ashore.zabrown.com. Create an account, write a message in a bottle and see what others have shared using the link above."],
   videoHeaderUrl: 'https://www.youtube.com/embed/hZF0-wsWT6g'
 };
 
