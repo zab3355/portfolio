@@ -3,6 +3,7 @@ import { Box } from '@mui/material';
 import { styled, useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { softGlow } from '../styles/softGlow';
 
 const Wrapper = styled(Box)({
   position: 'absolute',
@@ -26,6 +27,16 @@ const OrbInner = styled(motion.div, {
   filter: 'blur(120px)',
   opacity: 0.45,
   background: color,
+  pointerEvents: 'none',
+}));
+
+const MobileGlow = styled('div', {
+  shouldForwardProp: (prop) => prop !== 'color',
+})<OrbInnerProps>(({ color }) => ({
+  position: 'absolute',
+  borderRadius: '50%',
+  background: softGlow(color),
+  opacity: 0.5,
   pointerEvents: 'none',
 }));
 
@@ -54,12 +65,13 @@ const GradientBackground = () => {
     return () => window.removeEventListener('mousemove', onMove);
   }, [mouseX, mouseY, isMobile]);
 
-  // On mobile: static blobs, no drift animation, reduced blur
+  // On mobile: static radial gradients. They look like the blurred orbs but
+  // need no filter, so scrolling and overlays stay smooth on phones.
   if (isMobile) {
     return (
       <Wrapper>
-        <OrbInner color={orb1} style={{ position: 'absolute', width: 350, height: 350, top: '-5%', left: '-10%', filter: 'blur(60px)' } as any} />
-        <OrbInner color={orb2} style={{ position: 'absolute', width: 300, height: 300, top: '-5%', right: '-5%', filter: 'blur(60px)' } as any} />
+        <MobileGlow color={orb1} style={{ width: 520, height: 520, top: '-20%', left: '-35%' }} />
+        <MobileGlow color={orb2} style={{ width: 460, height: 460, top: '-15%', right: '-30%' }} />
       </Wrapper>
     );
   }

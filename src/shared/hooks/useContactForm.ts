@@ -1,9 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { useState } from 'react';
-import { ref, push } from 'firebase/database';
-import { getFirebaseDatabase } from '../../firebase/firebaseConfig';
 import { ContactFormData } from '../types/types';
-import emailjs from '@emailjs/browser';
 
 const API_BASE = import.meta.env.REACT_APP_API_URL || '';
 
@@ -30,9 +27,12 @@ export default function useContactForm() {
   });
 
   const submitForm = async (data: ContactFormData, turnstileToken: string) => {
-    // 1) Store in Firebase (only when configured)
+    // 1) Store in Firebase (only when configured). Firebase and EmailJS are
+    // loaded on submit so they stay out of the initial page load.
+    const { getFirebaseDatabase } = await import('../../firebase/firebaseConfig');
     const db = getFirebaseDatabase();
     if (db) {
+      const { ref, push } = await import('firebase/database');
       const messagesRef = ref(db, 'messages');
       await push(messagesRef, {
         ...data,
@@ -47,6 +47,7 @@ export default function useContactForm() {
       && !EMAILJS_PUBLIC_KEY.startsWith('your_');
     if (emailjsReady) {
       try {
+        const { default: emailjs } = await import('@emailjs/browser');
         await emailjs.send(
           EMAILJS_SERVICE_ID,
           EMAILJS_TEMPLATE_ID,

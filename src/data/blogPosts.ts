@@ -1,9 +1,35 @@
-import reactCompilerImage from '../assets/images/blog/reactcompiler1.png';
-import bannerImage from '../assets/images/banner.jpg';
-import skiingImage from '../assets/images/skiing.png';
+import reactCompilerImage from '../assets/images/blog/reactcompiler1.webp';
+import bannerImage from '../assets/images/banner.webp';
+import skiingImage from '../assets/images/skiing.webp';
+import miseLandingImage from '../assets/images/projects/mise-landing.webp';
+import frenchPressImage from '../assets/images/blog/frenchpress-calculator.webp';
 import { BlogPost } from '../shared/types/types';
 
 const blogPosts: BlogPost[] = [
+  {
+    slug: 'building-mise',
+    img: miseLandingImage,
+    tag: 'Engineering',
+    title: 'Building Mise: Treating an LLM Like an Unreliable API',
+    description:
+      'Mise turns any dish name into a complete recipe. The interesting part is not the prompt but the boundary around the model: schemas, validation, retries, caching and rate limits.',
+    markdownPath: '/blog/building-mise.md',
+    authors: [{ name: 'Zach Brown', avatar: '/static/images/avatar/1.jpg' }],
+    date: 'December 24 2026',
+    media: [{ type: 'image', src: miseLandingImage, alt: 'Mise landing page' }],
+  },
+  {
+    slug: 'french-press-calculator',
+    img: frenchPressImage,
+    tag: 'Engineering',
+    title: 'The French Press Calculator: How a One-Line Formula Became a Full-Stack App',
+    description:
+      'A coffee ratio turned into my favorite place to build things properly: Angular signals and SSR, Spring Boot with Google sign-in, Flyway, and a flaky test worth learning from.',
+    markdownPath: '/blog/french-press-calculator.md',
+    authors: [{ name: 'Zach Brown', avatar: '/static/images/avatar/1.jpg' }],
+    date: 'December 24 2026',
+    media: [{ type: 'image', src: frenchPressImage, alt: 'French Press Calculator' }],
+  },
   {
     slug: 'react-compiler',
     img: reactCompilerImage,

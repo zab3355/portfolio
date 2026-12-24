@@ -4,8 +4,8 @@ import {
   Toolbar,
   IconButton,
   Tooltip,
-  LinearProgress,
 } from '@mui/material';
+import { motion, useScroll } from 'framer-motion';
 import { styled, useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { Brightness4Outlined, Brightness7Outlined } from '@mui/icons-material';
@@ -35,8 +35,10 @@ const AppBarContainer = styled(AppBar, {
         : 'transparent',
   boxShadow: scrolled ? theme.palette.custom.base.black : 'none',
   color: theme.palette.custom.navbar.desktopTextColor,
-  backdropFilter: scrolled ? 'blur(6px)' : 'none',
   zIndex: theme.zIndex.appBar,
+  [theme.breakpoints.up('sm')]: {
+    backdropFilter: scrolled ? 'blur(6px)' : 'none',
+  },
 }));
 
 const NavLinks = styled('nav')(({ theme }) => ({
@@ -49,16 +51,22 @@ const NavLinks = styled('nav')(({ theme }) => ({
   },
 }));
 
-const ProgressBar = styled(LinearProgress)(({ theme }) => ({
+const ProgressTrack = styled('div')(({ theme }) => ({
   position: 'fixed',
   top: 0,
   left: 0,
   width: '100%',
+  height: 4,
+  overflow: 'hidden',
   zIndex: theme.zIndex.appBar + 1,
   backgroundColor: theme.palette.custom.progressBar.background,
-  '& .MuiLinearProgress-bar': {
-    backgroundColor: theme.palette.custom.progressBar.backgroundForeground,
-  },
+}));
+
+// Driven by a motion value, so scrolling never re-renders the navbar.
+const ProgressFill = styled(motion.div)(({ theme }) => ({
+  height: '100%',
+  transformOrigin: '0 50%',
+  backgroundColor: theme.palette.custom.progressBar.backgroundForeground,
 }));
 
 const LogoButton = styled(Logo)(({ theme }) => ({
@@ -79,19 +87,15 @@ const Navbar = ({ onThemeChange, isDarkMode }: NavbarProps) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showScroll, setShowScroll] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const { scrollYProgress } = useScroll();
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const selectedRoute = useRouteChange();
 
+  // Only threshold crossings change state; React skips renders for equal values.
   const handleScroll = () => {
     const scrollTop = window.scrollY;
-    const docHeight =
-      document.documentElement.scrollHeight -
-      document.documentElement.clientHeight;
-
-    setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
     setShowScroll(scrollTop > 300);
     setScrolled(scrollTop > 0);
   };
@@ -204,7 +208,9 @@ const Navbar = ({ onThemeChange, isDarkMode }: NavbarProps) => {
         </Toolbar>
       </AppBarContainer>
 
-      <ProgressBar variant="determinate" value={progress} />
+      <ProgressTrack aria-hidden="true">
+        <ProgressFill style={{ scaleX: scrollYProgress }} />
+      </ProgressTrack>
 
       <MobileNavOverlay
         open={drawerOpen}
